@@ -89,7 +89,9 @@ public class FileExplorer {
         for (var path : listFiles(args, sortOrder, filter)) {
             var mediaType = mediaTypeDetector.detectMediaType(path);
             if (mediaType != null) {
-                mediaFiles.add(new MediaFile(path, mediaType));
+                // Rename operations need a parent directory even for a bare file name.
+                Path mediaPath = path.getParent() == null ? path.toAbsolutePath() : path;
+                mediaFiles.add(new MediaFile(mediaPath, mediaType));
             }
         }
         return mediaFiles;
